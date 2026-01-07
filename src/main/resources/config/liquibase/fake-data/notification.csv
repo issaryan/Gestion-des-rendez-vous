@@ -1,0 +1,11 @@
+id;type;message;date_envoi;lu
+1;SMS;partout environ;2026-01-07T01:33:49;true
+2;INTERNE;puis collègue;2026-01-06T17:36:24;false
+3;EMAIL;charitable prou;2026-01-07T02:36:22;true
+4;INTERNE;après;2026-01-06T13:37:34;true
+5;SMS;bouger antagoniste;2026-01-06T11:29:24;true
+6;EMAIL;là-haut affronter ficher;2026-01-07T00:17:51;true
+7;SMS;sauf équipe de recherche;2026-01-06T16:26:41;true
+8;EMAIL;à cause de toc-toc;2026-01-07T01:38:19;false
+9;INTERNE;fade;2026-01-06T11:46:08;true
+10;SMS;ça dès que;2026-01-07T03:27:01;false

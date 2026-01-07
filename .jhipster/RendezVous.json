@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20260107075142"
+  },
+  "applications": ["Medica"],
+  "documentation": "Entite RendezVous\\nCoeur du systeme. Stocke les informations de planification.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dateHeure",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "motif",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "StatutRendezVous",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PLANIFIE,CONFIRME,EFFECTUE,ANNULE,MANQUE"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "RendezVous",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "medecin",
+      "otherEntityRelationshipName": "rendezVous",
+      "relationshipName": "medecin",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "patient",
+      "otherEntityRelationshipName": "rendezVous",
+      "relationshipName": "patient",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

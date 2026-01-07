@@ -1,0 +1,155 @@
+/*
+ * PROJET GENIE LOGICIEL : Gestion des Rendez-vous Medicaux
+ * Architecture : Monolithe (Spring Boot + React)
+ * * Ce fichier definit la configuration de l'application, le modele de donnees
+ * et les relations entre les entites.
+ */
+
+application {
+  config {
+    baseName Medica
+    applicationType monolith
+    packageName com.groupe7.medica
+    authenticationType jwt
+    prodDatabaseType postgresql
+    devDatabaseType h2Disk
+    clientFramework react
+    buildTool maven
+    serverPort 8080
+    enableTranslation true
+    nativeLanguage fr
+    languages [fr, en]
+    cacheProvider ehcache
+
+    // Utilisation de DTOs (Data Transfer Objects) pour l'API
+    dtoSuffix DTO
+  }
+  entities *
+}
+
+/* ==========================================
+   ENUMERATIONS
+   ========================================== */
+
+// Statuts possibles pour le cycle de vie d'un rendez-vous
+enum StatutRendezVous {
+  PLANIFIE,
+  CONFIRME,
+  EFFECTUE,
+  ANNULE,
+  MANQUE
+}
+
+// Canaux de communication pour les notifications
+enum TypeNotification {
+  SMS,
+  EMAIL,
+  INTERNE
+}
+
+/* ==========================================
+   ENTITES
+   ========================================== */
+
+/**
+ * Entite Patient
+ * Represente le patient dans le systeme de rendez-vous.
+ * Liee a un compte utilisateur pour l'acces au portail patient.
+ */
+entity Patient {
+  identifiant String required unique
+  nom String required
+  prenom String required
+  dateNaissance LocalDate required
+  email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+  telephone String required
+  adresse String
+}
+
+/**
+ * Entite Medecin
+ * Represente le praticien hospitalier.
+ * Liee a un compte utilisateur pour l'acces au portail medecin.
+ */
+entity Medecin {
+  matricule String required unique
+  nom String required
+  prenom String required
+  telephone String required
+  email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+}
+
+/**
+ * Entite Specialite
+ * Permet de categoriser les medecins (Cardiologie, Pediatrie, etc.)
+ */
+entity Specialite {
+  nom String required unique
+  description String
+}
+
+/**
+ * Entite RendezVous
+ * Coeur du systeme. Stocke les informations de planification.
+ */
+entity RendezVous {
+  dateHeure Instant required
+  motif String
+  notes TextBlob // Champ texte long pour les observations internes
+  statut StatutRendezVous required
+}
+
+/**
+ * Entite Notification
+ * Trace l'historique des messages envoyes aux patients.
+ */
+entity Notification {
+  type TypeNotification required
+  message String required
+  dateEnvoi Instant required
+  lu Boolean required
+}
+
+/* ==========================================
+   RELATIONS
+   ========================================== */
+
+// Relation OneToOne avec l'entite User native de JHipster
+// Cela permet la gestion de l'authentification (Login/Mot de passe)
+relationship OneToOne {
+  Patient{internalUser(login)} to User with builtInEntity
+  Medecin{internalUser(login)} to User with builtInEntity
+}
+
+// Relations OneToMany (Un vers Plusieurs)
+relationship OneToMany {
+  // Un medecin a plusieurs rendez-vous
+  // Affichage du champ 'nom' du medecin dans l'objet RendezVous
+  Medecin{rendezVous} to RendezVous{medecin(nom)}
+
+  // Un patient a plusieurs rendez-vous
+  // Affichage du champ 'nom' du patient dans l'objet RendezVous
+  Patient{rendezVous} to RendezVous{patient(nom)}
+
+  // Une specialite regroupe plusieurs medecins
+  Specialite{medecin} to Medecin{specialite(nom)}
+
+  // Un patient peut recevoir plusieurs notifications
+  Patient{notification} to Notification{patient(nom)}
+}
+
+/* ==========================================
+   OPTIONS DE GENERATION
+   ========================================== */
+
+// Pagination pour gerer les listes volumineuses
+paginate RendezVous, Notification, Patient, Medecin with pagination
+
+// Generation des DTOs avec MapStruct pour une meilleure performance
+dto * with mapstruct
+
+// Generation des services avec interface et implementation (Architecture en couches)
+service * with serviceImpl
+
+// Generation de filtres dynamiques pour l'API REST (Recherche avancee)
+filter RendezVous, Patient, Medecin

@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20260107075242"
+  },
+  "applications": ["Medica"],
+  "documentation": "Entite Notification\\nTrace l'historique des messages envoyes aux patients.",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "type",
+      "fieldType": "TypeNotification",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "SMS,EMAIL,INTERNE"
+    },
+    {
+      "fieldName": "message",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateEnvoi",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lu",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Notification",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "patient",
+      "otherEntityRelationshipName": "notification",
+      "relationshipName": "patient",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

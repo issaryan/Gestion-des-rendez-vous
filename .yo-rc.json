@@ -1,0 +1,22 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "Medica",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "react",
+    "devDatabaseType": "h2Disk",
+    "dtoSuffix": "DTO",
+    "enableTranslation": true,
+    "entities": ["Patient", "Medecin", "Specialite", "RendezVous", "Notification"],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "NjNiZDFmM2VkOWU1MDk3NjA3OTg2NzViNjAxMDY3MWI3OTIyNTg4NGRkNTUwMzE4NWU4MTAxYjdhMjI0YjI4NzM0YTE0M2NhZjZmODIzZjY3YWEwNTYzMDExODRhNDRjZWEyMzEyMGY0ODQ5N2IwZDliMGUwMzk2YzcyNDhmZjY=",
+    "languages": ["fr", "en"],
+    "lastLiquibaseTimestamp": 1767772362000,
+    "nativeLanguage": "fr",
+    "packageName": "com.groupe7.medica",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8080"
+  }
+}

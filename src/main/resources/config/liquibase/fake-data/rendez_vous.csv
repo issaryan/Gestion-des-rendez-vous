@@ -1,0 +1,11 @@
+id;date_heure;motif;notes;statut
+1;2026-01-07T05:07:18;triathlète;../fake-data/blob/hipster.txt;CONFIRME
+2;2026-01-07T03:38:58;partenaire;../fake-data/blob/hipster.txt;EFFECTUE
+3;2026-01-06T22:08:48;souper;../fake-data/blob/hipster.txt;PLANIFIE
+4;2026-01-06T10:52:37;d'avec;../fake-data/blob/hipster.txt;CONFIRME
+5;2026-01-07T03:20:20;près ouah mairie;../fake-data/blob/hipster.txt;EFFECTUE
+6;2026-01-06T15:56:09;mélancolique arrêter au point que;../fake-data/blob/hipster.txt;EFFECTUE
+7;2026-01-06T09:17:01;grrr;../fake-data/blob/hipster.txt;MANQUE
+8;2026-01-06T21:15:08;reconnaître lâche;../fake-data/blob/hipster.txt;MANQUE
+9;2026-01-07T00:52:46;antagoniste;../fake-data/blob/hipster.txt;CONFIRME
+10;2026-01-06T21:54:29;en decà de biathlète avex;../fake-data/blob/hipster.txt;EFFECTUE
